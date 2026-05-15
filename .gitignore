@@ -1,0 +1,6 @@
+/outputs/*
+/outputs_step100/*
+/outputs_step200/*
+.vscode/*
+__pycache__/*
+/data/*
