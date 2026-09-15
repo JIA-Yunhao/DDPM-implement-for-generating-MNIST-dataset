@@ -1,0 +1,20 @@
+{"time":"2026-05-16T08:11:52.315352065+09:00","level":"INFO","msg":"wandb-core"}
+{"time":"2026-05-16T08:11:52.376325366+09:00","level":"INFO","msg":"stream: starting","core version":"0.26.1"}
+{"time":"2026-05-16T08:11:52.830567973+09:00","level":"INFO","msg":"stream: created new stream","id":"y07bxsmm"}
+{"time":"2026-05-16T08:11:52.830799363+09:00","level":"INFO","msg":"handler: started"}
+{"time":"2026-05-16T08:11:52.880593508+09:00","level":"INFO","msg":"stream: started"}
+{"time":"2026-05-16T08:11:52.880624901+09:00","level":"INFO","msg":"writer: started","stream_id":"y07bxsmm"}
+{"time":"2026-05-16T08:11:52.880645565+09:00","level":"INFO","msg":"sender: started"}
+{"time":"2026-05-16T08:11:53.790685695+09:00","level":"INFO","msg":"filestream: sending request","total_files":1,"console_offset":0,"console_lines":1}
+{"time":"2026-05-16T08:11:54.054833196+09:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-05-16T08:12:08.791315846+09:00","level":"INFO","msg":"filestream: sending request","total_files":2,"events_offset":0,"events_lines":2,"console_offset":0,"console_lines":1,"uploaded_len":2}
+{"time":"2026-05-16T08:12:09.093212923+09:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-05-16T08:12:23.791131974+09:00","level":"INFO","msg":"filestream: sending request","total_files":2,"events_offset":2,"events_lines":2,"console_offset":0,"console_lines":1}
+{"time":"2026-05-16T08:12:24.071294238+09:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-05-16T08:12:31.21531647+09:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-05-16T08:12:31.21602562+09:00","level":"INFO","msg":"filestream: sending request","total_files":3,"history_offset":0,"history_lines":2,"console_offset":0,"console_lines":53,"uploaded_len":3,"complete":true,"exit_code":1}
+{"time":"2026-05-16T08:12:31.531024865+09:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-05-16T08:12:31.531591493+09:00","level":"INFO","msg":"stream: finishing up"}
+{"time":"2026-05-16T08:12:31.531891407+09:00","level":"INFO","msg":"handler: closed"}
+{"time":"2026-05-16T08:12:31.534951814+09:00","level":"INFO","msg":"sender: closed"}
+{"time":"2026-05-16T08:12:31.535209848+09:00","level":"INFO","msg":"stream: all finished"}

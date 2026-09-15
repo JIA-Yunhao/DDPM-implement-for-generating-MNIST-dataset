@@ -33,8 +33,8 @@ diffusion:
   beta_end: 0.02
 
 outputs:
-  out_dir: ./outputs
+  out_dir: ./outputs/
   sample_grid: 16
-  save_loss_curve: false
-  save_forward_grid: false
+  save_loss_curve: true
+  save_forward_grid: true
   save_reverse_grid: true

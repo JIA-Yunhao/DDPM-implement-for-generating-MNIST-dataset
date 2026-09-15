@@ -1,0 +1,15 @@
+epoch 1: 100%|█| 468/468 [00:36<00:00, 1
+epoch 2: 100%|█| 468/468 [00:36<00:00, 1
+epoch 3:   6%| | 28/468 [00:02<00:40, 10
+Traceback (most recent call last):
+  File "/home/y-jia/chuken-jia/DDPM/train.py", line 190, in <module>
+    main()
+  File "/home/y-jia/chuken-jia/DDPM/train.py", line 118, in main
+    losses.append(loss.item())
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "/home/y-jia/chuken-jia/DDPM/train.py", line 190, in <module>
+    main()
+  File "/home/y-jia/chuken-jia/DDPM/train.py", line 118, in main
+    losses.append(loss.item())
+KeyboardInterrupt

@@ -6,30 +6,37 @@
 - Model: small time-conditioned U-Net
 
 ## Objective
-Train a network to predict noise $\epsilon$ added at each step.
+Train a network to predict noise $\epsilon$ added at each step. The loss function is shown below:
 
 $$
 \mathcal{L} = \| \epsilon - \epsilon_\theta(x_t, t) \|^2
 $$
-
+Then infer an image from MNIST given noise sampled from gaussian distribution.
 ## Workflow
-1. Forward noising: sample $x_t$ from $x_0$
+1. Forward noising: sample random noise and random time step t to get $x_t$ from $x_0$
 2. Train $\epsilon_\theta$ on noise prediction
 3. Reverse sampling: generate from noise to $x_0$
 
 ## Results
-- Forward noising grid: outputs/forward_grid_epoch_?.png
-- Reverse denoising grid: outputs/reverse_grid_epoch_?.png
-- Generated digit grid: outputs/samples_epoch_?.png
-- Loss curve: outputs/loss_curve.png
 
-## Notes
-- Update T in config.yaml: diffusion.T = 100 or 200
-- Record training time, device, and epochs here
+Trained for 200 epoch, diffusion step 100
+
+- Forward noising grid: ![forward_grid_epoch_8](/home/y-jia/Desktop/forward_grid_epoch_8.png)
+
+- Reverse denoising grid:
+
+![reverse_grid_epoch_200](/home/y-jia/Desktop/reverse_grid_epoch_200.png)
+
+- Generated digit grid: 
+
+![step_100_samples_epoch_200](/home/y-jia/Desktop/step_100_samples_epoch_200.png)
+
+- Loss curve: 
+
+![image-20260516080710625](/home/y-jia/snap/typora/112/.config/Typora/typora-user-images/image-20260516080710625.png)
+
+
 
 ## Code
-- Main training: train.py
-- Schedule: diffusion.py
-- Model: model.py
-- Utils: utils.py
-- Config: config.yaml
+
+https://github.com/JIA-Yunhao/DDPM-implement-for-generating-MNIST-dataset/tree/master

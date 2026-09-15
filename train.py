@@ -1,5 +1,6 @@
 import argparse
 import os
+from datetime import datetime
 import torch
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
@@ -21,8 +22,10 @@ from utils import (
 
 def parse_args():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--wandb-project", default=None)
-    parser.add_argument("--wandb-run", default=None)
+    parser.add_argument("--wandb-project", default="DDPM")
+    parser.add_argument(
+        "--wandb-run", default=datetime.now().strftime("%Y%m%d_%H%M%S")
+    )
     return parser.parse_args()
 
 
@@ -144,17 +147,6 @@ def main():
                 os.path.join(out_dir, f"samples_epoch_{epoch}.png"),
                 nrow=int(cfg["outputs"]["sample_grid"] ** 0.5),
             )
-            if use_wandb:
-                wandb.log(
-                    {
-                        "samples": wandb.Image(
-                            os.path.join(out_dir, f"samples_epoch_{epoch}.png")
-                        ),
-                        "epoch": epoch,
-                    },
-                    step=global_step,
-                )
-
             if cfg["outputs"]["save_forward_grid"]:
                 x0_vis = next(iter(loader))[0][:8].to(device)
                 forward_grid = forward_noising_grid(
@@ -162,20 +154,9 @@ def main():
                 )
                 save_image_grid(
                     forward_grid,
-                    os.path.join(out_dir, f"forward_grid_epoch_{epoch}.png"),
+                    os.path.join(out_dir, f"image/forward_grid_epoch_{epoch}.png"),
                     nrow=8,
                 )
-                if use_wandb:
-                    wandb.log(
-                        {
-                            "forward_grid": wandb.Image(
-                                os.path.join(
-                                    out_dir, f"forward_grid_epoch_{epoch}.png"
-                                )
-                            )
-                        },
-                        step=global_step,
-                    )
 
             if cfg["outputs"]["save_reverse_grid"]:
                 reverse_grid = reverse_denoising_grid(
@@ -187,20 +168,9 @@ def main():
                 )
                 save_image_grid(
                     reverse_grid,
-                    os.path.join(out_dir, f"reverse_grid_epoch_{epoch}.png"),
+                    os.path.join(out_dir, f"image/reverse_grid_epoch_{epoch}.png"),
                     nrow=8,
                 )
-                if use_wandb:
-                    wandb.log(
-                        {
-                            "reverse_grid": wandb.Image(
-                                os.path.join(
-                                    out_dir, f"reverse_grid_epoch_{epoch}.png"
-                                )
-                            )
-                        },
-                        step=global_step,
-                    )
 
     if cfg["outputs"]["save_loss_curve"]:
         plot_loss_curve(losses, os.path.join(out_dir, "loss_curve.png"))

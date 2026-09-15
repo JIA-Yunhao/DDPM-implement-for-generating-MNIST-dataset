@@ -1,0 +1,107 @@
+_wandb:
+    value:
+        cli_version: 0.26.1
+        e:
+            vruyufy5s9b5otmw0drb395igoo1fffv:
+                codePath: train.py
+                codePathLocal: train.py
+                cpu_count: 24
+                cpu_count_logical: 32
+                cudaVersion: "13.0"
+                disk:
+                    /:
+                        total: "1743723560960"
+                        used: "68776878080"
+                email: y-jia@isi.imi.i.u-tokyo.ac.jp
+                executable: /home/y-jia/miniconda3/envs/ddpm/bin/python
+                git:
+                    commit: 974a9762ee37816f49c1e430664c29480c2107fe
+                    remote: git@github.com:JIA-Yunhao/DDPM-implement-for-generating-MNIST-dataset.git
+                gpu: NVIDIA RTX 4500 Ada Generation
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Ada
+                      cudaCores: 7680
+                      memoryTotal: "25763512320"
+                      name: NVIDIA RTX 4500 Ada Generation
+                      uuid: GPU-5529e1b3-1727-6dbe-9ce3-7f75f04195a7
+                host: y-jia-Z790-PGLSE
+                memory:
+                    total: "134900461568"
+                os: Linux-6.17.0-22-generic-x86_64-with-glibc2.39
+                program: /home/y-jia/chuken-jia/DDPM/train.py
+                python: CPython 3.10.20
+                root: /home/y-jia/chuken-jia/DDPM
+                startedAt: "2026-05-15T12:00:20.523803Z"
+                writerId: vruyufy5s9b5otmw0drb395igoo1fffv
+        m: []
+        python_version: 3.10.20
+        t:
+            "1":
+                - 1
+                - 41
+                - 49
+                - 83
+            "2":
+                - 1
+                - 41
+                - 49
+                - 83
+            "3":
+                - 13
+                - 16
+                - 61
+            "4": 3.10.20
+            "5": 0.26.1
+            "12": 0.26.1
+            "13": linux-x86_64
+data:
+    value:
+        batch_size: 128
+        channels: 1
+        dataset: mnist
+        image_size: 28
+        normalize_range:
+            - -1
+            - 1
+        num_workers: 2
+device:
+    value: cuda
+diffusion:
+    value:
+        T: 100
+        beta_end: 0.02
+        beta_start: 0.0001
+model:
+    value:
+        base_channels: 64
+        channel_mults:
+            - 1
+            - 2
+            - 2
+        down_block_types:
+            - DownBlock2D
+            - DownBlock2D
+            - DownBlock2D
+        layers_per_block: 2
+        norm_num_groups: 8
+        up_block_types:
+            - UpBlock2D
+            - UpBlock2D
+            - UpBlock2D
+outputs:
+    value:
+        out_dir: ./outputs/step100
+        sample_grid: 16
+        save_forward_grid: true
+        save_loss_curve: true
+        save_reverse_grid: true
+seed:
+    value: 42
+train:
+    value:
+        epochs: 1000
+        log_every: 200
+        lr: 0.0002
+        save_every: 200
+        weight_decay: 0
